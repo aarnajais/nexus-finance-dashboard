@@ -1,0 +1,429 @@
+
+/* =================================
+   NEXUS — GLOBAL DESIGN SYSTEM
+================================= */
+
+:root {
+    --bg-primary: #0B1220;
+    --bg-secondary: #111B2E;
+    --bg-card: #151F32;
+    --bg-hover: #1B2940;
+
+    --border: rgba(148, 163, 184, 0.12);
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+
+    --accent: #3B82F6;
+    --accent-light: #60A5FA;
+
+    --green: #4ADE80;
+    --red: #F87171;
+    --purple: #A78BFA;
+
+    --font-main: 'DM Sans', sans-serif;
+    --font-heading: 'Manrope', sans-serif;
+
+    --sidebar-width: 250px;
+}
+
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 14px;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* APP LAYOUT */
+
+
+.app-container {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 20px;
+}
+
+
+/* SELECTION */
+
+::selection {
+    background: rgba(59, 130, 246, 0.3);
+    color: white;
+}
+
+
+/* COMMON BUTTONS */
+
+.icon-button,
+.more-button {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.25s ease;
+}
+
+.icon-button:hover,
+.more-button:hover {
+    background: var(--bg-hover);
+    color: white;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+
+/* PRIMARY BUTTON */
+
+.primary-button {
+    border: none;
+    background: var(--accent);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition: 0.25s ease;
+    box-shadow: 0 5px 20px rgba(59, 130, 246, 0.18);
+}
+
+.primary-button:hover {
+    background: #2563EB;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.28);
+}
+
+
+/* SHARED PANELS */
+
+.panel,
+.summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+
+/* FOCUS ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 3px;
+}
+
+
+/* SUBTLE BACKGROUND EFFECT */
+
+.main-content {
+    position: relative;
+    isolation: isolate;
+}
+
+.main-content::before {
+    content: "";
+    position: absolute;
+    top: -220px;
+    right: -180px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+        circle,
+        rgba(37, 99, 235, 0.09),
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* LIGHT THEME */
+
+html[data-theme="light"] body {
+    background: #f1f3f8;
+    color: #202538;
+}
+
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .summary-card {
+    background: #ffffff;
+    border-color: rgba(20,30,60,0.1);
+}
+
+html[data-theme="light"] .panel h3,
+html[data-theme="light"] .panel h4,
+html[data-theme="light"] .settings-heading h4 {
+    color: #202538;
+}
+
+html[data-theme="light"] .panel-subtitle,
+html[data-theme="light"] .settings-heading p {
+    color: #687187;
+}
+
+html[data-theme="light"] .settings-fields input,
+html[data-theme="light"] .settings-fields select {
+    background: #f4f5f9;
+    color: #202538;
+    border-color: rgba(20,30,60,0.15);
+}
+
+html[data-theme="light"] .transaction-search {
+    background: #f4f5f9;
+    border-color: rgba(20,30,60,0.15);
+}
+
+html[data-theme="light"] .transaction-search input {
+    color: #202538;
+}
+
+html[data-theme="light"] .advanced-transaction-row {
+    border-color: rgba(20,30,60,0.1);
+}
+
+html[data-theme="light"] .transaction-description {
+    color: #202538;
+}
+
+/* =================================
+   NEXUS — GLOBAL UI POLISH
+================================= */
+
+button,
+a,
+input,
+select,
+textarea {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.85;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* =================================
+   NEXUS — LIGHT THEME REFINEMENT
+================================= */
+
+html[data-theme="light"] {
+    --bg-primary: #F1F3F8;
+    --bg-secondary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-hover: #E9EDF5;
+
+    --border: rgba(20, 30, 60, 0.12);
+
+    --text-primary: #202538;
+    --text-secondary: #566078;
+    --text-muted: #788198;
+}
+
+html[data-theme="light"] .topbar {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .sidebar {
+    background: #FFFFFF;
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .summary-card h2,
+html[data-theme="light"] .welcome-section h1,
+html[data-theme="light"] .transaction-left strong {
+    color: #202538;
+}
+
+html[data-theme="light"] .account-dropdown {
+    background: #FFFFFF;
+    border-color: rgba(20, 30, 60, 0.12);
+}
+
+html[data-theme="light"] .account-dropdown button {
+    color: #202538;
+}
+
+html[data-theme="light"] .account-dropdown button:hover {
+    background: #EEF1F7;
+}
+
+/* =========================================
+   NEXUS — LIGHT THEME COMPONENT OVERRIDES
+========================================= */
+
+html[data-theme="light"] .panel,
+html[data-theme="light"] .summary-card,
+html[data-theme="light"] .transaction-row,
+html[data-theme="light"] .budget-card,
+html[data-theme="light"] .goal-card,
+html[data-theme="light"] .analytics-card,
+html[data-theme="light"] .settings-card {
+    background: #FFFFFF;
+    border-color: rgba(20, 30, 60, 0.12);
+    color: #202538;
+}
+
+html[data-theme="light"] .panel h1,
+html[data-theme="light"] .panel h2,
+html[data-theme="light"] .panel h3,
+html[data-theme="light"] .panel h4,
+html[data-theme="light"] .summary-card h2,
+html[data-theme="light"] .transaction-row strong {
+    color: #202538;
+}
+
+html[data-theme="light"] .panel p,
+html[data-theme="light"] .panel span,
+html[data-theme="light"] .panel label {
+    color: #566078;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+    background: #F7F8FC;
+    color: #202538;
+    border-color: rgba(20, 30, 60, 0.15);
+}
+
+/* =========================================
+   NEXUS — ANALYTICS LIGHT THEME FIX
+========================================= */
+
+/* CHART CONTAINERS */
+
+html[data-theme="light"] .chart-container,
+html[data-theme="light"] .trend-chart-container,
+html[data-theme="light"] .analytics-chart,
+html[data-theme="light"] .chart-card {
+    background: #FFFFFF !important;
+    border-color: rgba(20, 30, 60, 0.12) !important;
+    color: #202538 !important;
+}
+
+/* ANALYTICS — FOUR INSIGHT CARDS */
+
+html[data-theme="light"] .insight-card,
+html[data-theme="light"] .stat-card,
+html[data-theme="light"] .analytics-stat-card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(20, 30, 60, 0.12) !important;
+    color: #202538 !important;
+    box-shadow: 0 4px 15px rgba(20, 30, 60, 0.04);
+}
+
+/* SPENDING BREAKDOWN */
+
+html[data-theme="light"] .spending-breakdown,
+html[data-theme="light"] .breakdown-card,
+html[data-theme="light"] .category-breakdown {
+    background: #FFFFFF !important;
+    border-color: rgba(20, 30, 60, 0.12) !important;
+    color: #202538 !important;
+}
+
+/* MONTHLY INCOME, NET SAVINGS, SAVINGS RATE */
+
+html[data-theme="light"] .monthly-income,
+html[data-theme="light"] .net-savings,
+html[data-theme="light"] .savings-rate,
+html[data-theme="light"] .analytics-summary-card {
+    background: #FFFFFF !important;
+    border-color: rgba(20, 30, 60, 0.12) !important;
+    color: #202538 !important;
+}
+
+/* TEXT */
+
+html[data-theme="light"] .insight-card h2,
+html[data-theme="light"] .insight-card h3,
+html[data-theme="light"] .stat-card h2,
+html[data-theme="light"] .analytics-stat-card h2,
+html[data-theme="light"] .chart-card h3,
+html[data-theme="light"] .analytics-summary-card h2 {
+    color: #202538 !important;
+}
+
+html[data-theme="light"] .insight-card p,
+html[data-theme="light"] .stat-card p,
+html[data-theme="light"] .analytics-stat-card p,
+html[data-theme="light"] .analytics-summary-card p {
+    color: #647089 !important;
+}

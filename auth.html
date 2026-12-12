@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS — Account Access</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+            <h1>NEXUS<span>.</span></h1>
+            <p class="subtitle">Your finances. Your control.</p>
+
+            
+<form id="auth-form">
+
+    <div id="name-field" class="hidden">
+        <label>Full Name</label>
+        <input type="text" id="full-name"
+            placeholder="Your name">
+    </div>
+
+    <label>Email Address</label>
+    <input type="email" id="email"
+        placeholder="you@gmail.com" required>
+
+    <label>Password</label>
+
+    <div class="password-wrapper">
+        <input type="password" id="password"
+            placeholder="At least 8 characters"
+            minlength="8" required>
+
+        <button type="button"
+            class="toggle-password"
+            id="toggle-password"
+            aria-label="Show password"
+            aria-pressed="false">
+            Show
+        </button>
+    </div>
+
+    <button type="submit"
+        class="auth-submit-btn"
+        id="auth-submit">
+        Login with NEXUS
+    </button>
+
+</form>
+
+<p id="auth-message"></p>
+
+<div class="auth-tabs">
+    <button type="button" id="login-tab" class="active">
+        Login
+    </button>
+
+    <button type="button" id="signup-tab">
+        Create Account
+    </button>
+</div>
+
+
+            <p id="auth-message"></p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
