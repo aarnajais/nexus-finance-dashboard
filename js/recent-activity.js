@@ -1,10 +1,10 @@
-
 /* =========================================
    NEXUS — RECENT ACTIVITY
+   Called from refreshTransactionViews() in transactions.js,
+   so it updates whenever transactions change.
 ========================================= */
 
 function renderRecentActivity() {
-
     const list = document.getElementById("recent-activity-list");
 
     if (!list) return;
@@ -24,9 +24,10 @@ function renderRecentActivity() {
 
     const latestTransactions = allTransactions
         .filter(item => item && item.date)
-        .sort((a, b) =>
-            new Date(b.date + "T00:00:00") -
-            new Date(a.date + "T00:00:00")
+        .sort(
+            (a, b) =>
+                new Date(b.date + "T00:00:00") -
+                new Date(a.date + "T00:00:00")
         )
         .slice(0, 5);
 
@@ -39,33 +40,15 @@ function renderRecentActivity() {
         return;
     }
 
-    // CURRENCY SETTINGS
-
-    const preferences = JSON.parse(
-        localStorage.getItem("nexus-preferences") || "{}"
-    );
-
-    const currency = preferences.currency || "INR";
-
-    const formatter = new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: currency,
-        maximumFractionDigits: 0
-    });
-
     list.replaceChildren();
 
-    // RENDER TRANSACTIONS
-
     latestTransactions.forEach(transaction => {
-
         const isIncome = transaction.type === "income";
 
         const row = document.createElement("div");
         row.className = "recent-activity-item";
 
-        // ICON
-
+        // Icon
         const icon = document.createElement("div");
 
         icon.className = `recent-activity-icon ${
@@ -76,8 +59,7 @@ function renderRecentActivity() {
             ? '<i class="fa-solid fa-arrow-down"></i>'
             : '<i class="fa-solid fa-arrow-up"></i>';
 
-        // DETAILS
-
+        // Details
         const details = document.createElement("div");
         details.className = "recent-activity-details";
 
@@ -101,57 +83,20 @@ function renderRecentActivity() {
 
         details.append(title, meta);
 
-        // AMOUNT
-
+        // Amount (uses the shared formatCurrency from currency.js,
+        // so it always matches the rest of the dashboard)
         const amount = document.createElement("strong");
 
         amount.className = `recent-activity-amount ${
             isIncome ? "income" : "expense"
         }`;
 
-        amount.textContent = `${
-            isIncome ? "+" : "−"
-        }${formatter.format(Number(transaction.amount) || 0)}`;
-
-        // ADD ROW
+        amount.textContent = `${isIncome ? "+" : "−"}${formatCurrency(
+            transaction.amount
+        )}`;
 
         row.append(icon, details, amount);
 
         list.appendChild(row);
-
     });
 }
-
-
-// =========================================
-// INITIALIZE RECENT ACTIVITY
-// =========================================
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const transactionList = document.getElementById("transaction-list");
-
-    // Initial render
-    renderRecentActivity();
-
-    // Watch existing transaction list for updates
-    if (transactionList) {
-
-        const observer = new MutationObserver(() => {
-            renderRecentActivity();
-        });
-
-        observer.observe(transactionList, {
-            childList: true,
-            subtree: true
-        });
-
-    }
-
-    // Refresh after currency preferences are saved
-    document.getElementById("save-preferences")
-        ?.addEventListener("click", () => {
-            renderRecentActivity();
-        });
-
-});
